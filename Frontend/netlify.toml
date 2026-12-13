@@ -3,6 +3,12 @@
   # Vite writes the production build to dist/ (relative to this base directory)
   publish = "dist"
 
+# Proxy API requests to the backend before the SPA fallback.
+[[redirects]]
+  from = "/api/*"
+  to = "https://wsa-internship-homelyhub-project.onrender.com/api/:splat"
+  status = 200
+
 # Client-side routing (React Router): serve index.html for app routes
 [[redirects]]
   from = "/*"

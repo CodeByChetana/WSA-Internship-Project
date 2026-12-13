@@ -38,7 +38,9 @@ export const getAllProperties =() => async(dispatch, getState) =>{
      }
      
      const {data} = response;
-     console.log(data);
+     if (!Array.isArray(data?.data)) {
+        throw new Error("The property service returned an invalid response.");
+     }
 
      dispatch(propertyAction.getProperties(data))
 

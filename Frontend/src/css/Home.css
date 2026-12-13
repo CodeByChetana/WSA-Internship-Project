@@ -178,6 +178,22 @@ input::placeholder,
   margin-top: 2rem;
   width: 95%;
 }
+
+.property_status {
+  min-height: 12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem auto;
+  color: #333;
+  text-align: center;
+}
+
+.property_status .loader {
+  flex: none;
+}
+
 .property {
   position: relative;
   width: 100%;

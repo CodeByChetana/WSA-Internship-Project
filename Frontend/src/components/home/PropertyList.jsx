@@ -6,6 +6,7 @@ import "../../css/Home.css";
 import {useDispatch, useSelector} from "react-redux";
 import {propertyAction} from "../../store/Property/property-slice"
 import { getAllProperties } from "../../store/Property/property-action";
+import LoadingSpinner from "../LoadingSpinner";
 
 const Card = ({ id, image, name, address, price }) => {
   return (
@@ -37,7 +38,7 @@ const PropertyList = () => {
   const [currentPage, setCurrentPage] = useState({page:1});
   
   const dispatch = useDispatch();
-  const {properties,totalProperties} = useSelector((state)=> state.properties)
+  const {properties = [], totalProperties = 0, loading, error} = useSelector((state)=> state.properties)
 
   const lastPage = Math.ceil(totalProperties / 12);
 
@@ -70,7 +71,14 @@ const PropertyList = () => {
 
   return (
     <>
-      {properties.length === 0 ? (
+      {loading ? (
+        <div className="property_status" role="status">
+          <LoadingSpinner />
+          <span>Loading properties...</span>
+        </div>
+      ) : error ? (
+        <p className="property_status" role="alert">Could not load properties: {error}</p>
+      ) : properties.length === 0 ? (
         <p className={"not_found"}>Property not found</p>
       ) : (
         <div className="propertylist" ref={propertyListRef}>
