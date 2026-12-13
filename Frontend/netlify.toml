@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  # Vite writes the production build to dist/ (relative to this base directory)
+  publish = "dist"
+
+# Client-side routing (React Router): serve index.html for app routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
