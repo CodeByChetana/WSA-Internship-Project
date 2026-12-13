@@ -1,56 +1,68 @@
-//which property?
-//which user
-//pric
+//which property???
+//whis user
+//price
 //dates
-//guests
+//guests,
 //paid
 
 import mongoose from "mongoose";
-const bookingSchema = new mongoose.Schema({
-    property:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Property",
-        required:[true,"Booking must belong to a property"]
-    },
-    user:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        required:[true,"Booking must belong to a user"]
-    },
-    price:{
+
+
+const bookingSchema = new mongoose.Schema(
+    {
+      property:{
+        type: mongoose.Schema.ObjectId,
+        ref: "Property",
+        required:[true,"Booking must belong to a Property"]
+      },
+
+      user:{
+         type: mongoose.Schema.ObjectId,
+        ref: "User",
+        required:[true,"Booking must belong to a User"]
+      },
+
+      price:{
         type:Number,
-        required:[true,"Booking must have a price"]
-    },
-    createdAt:{
+        required:[true,"Booking must have price"]
+      },
+
+      createdAt:{
         type:Date,
         default:Date.now()
-    },
-    paid:{
+      },
+      paid:{
         type:Boolean,
         default:true
-    },
-    toDate:{
+      },
+      fromDate:{
         type:Date
-    },
-    guests:{
+      },
+      toDate:{
+       type:Date,
+      },
+      guests:{
         type:Number
-    },
-    numberOfNights:{
+      },
+      numberOfnights:{
         type:Number
-    }
-},
-{
-    timestamps:true
-}
+      }
+    },
+    
+    {timestamps:true}
 );
 
-bookingSchema.pre(/^find/,function(){
+
+bookingSchema.pre(/^find/, function(){
     this.populate("user");
-    this.populate({
+
+        this.populate({
         path:"property",
-        select:"maximum guest images propertyName address"
+        select:  "maximumGuest images propertyName address"
     });
+ 
 })
 
-const Booking = mongoose.model("Booking",bookingSchema);
+const Booking = mongoose.model("Booking", bookingSchema);
+
 export {Booking};

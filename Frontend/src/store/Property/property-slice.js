@@ -1,42 +1,45 @@
 //state manager
-//all list properties
+// all list properties 
 //count
-//search filters
+//serach filters,
 //loading flag
 //error
+
 import { createSlice } from "@reduxjs/toolkit";
+
 const propertySlice = createSlice({
-    name: "property",
-    initialState: {
-        properties: [],
+    name :"property",
+    initialState:{
+        properties:[],
         totalProperties: 0,
-        searchParams: {},
-        error: null,
-        loading: false
+        searchParams:{},
+        error:null,
+        loading : false
     },
-    reducers: {
-        getRequest: (state) => {
+    reducers:{
+        getRequest(state){
             state.loading = true;
         },
-        getProperties: (state, action) => {
+        getProperties(state,action){
             state.properties = action.payload.data;
             state.totalProperties = action.payload.all_properties;
-            state.loading = false;
+            state.loading=false; // req finished => hide the loader
         },
-        updateSearchParams: (state, action) => {
-            state.searchParams = Object.keys(action.payload).length ===0?{} :{
+        updateSearchParams:(state,action)=>{
+            state.searchParams= Object.keys(action.payload).length ===0 ?{} :{
                 ...state.searchParams,
                 ...action.payload
             }
         },
-        getErrors(state, action) {
+
+        getErrors(state,action){
             state.error = action.payload
         }
-
 
     }
 
 })
-export const propertyActions = propertySlice.actions
+
+export const propertyAction = propertySlice.actions
 
 export default propertySlice;

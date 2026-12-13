@@ -3,12 +3,12 @@ import mongoose from 'mongoose';
 
 const propertySchema = new mongoose.Schema({
     propertyName:{
-        type:String,
-        required:[true,"Please enter your property name"]
+        type: String,
+        required:[true, "Please enter your property name"]
     },
     description:{
         type:String,
-        required:[true,"Please add information about your property"]
+        required:[true, "Please add information about your property"]
     },
     extraInfo:{
         type:String,
@@ -16,17 +16,18 @@ const propertySchema = new mongoose.Schema({
     },
     propertyType:{
         type:String,
-        enum:["House","Flat","Guest House","Hotel"],
+        enum:["House", "Flat", "Guest House", "Hotel"],
         default:"House"
     },
-    roomType:{
+        roomType:{
         type:String,
-        enum:["Anytype","Room","Entire Home"],
+        enum:["Anytype", "Room", "Entire Home"],
         default:"Anytype"
     },
+
     maximumGuest:{
         type:Number ,
-        required:[true,"Please give the maximum no of guest that can occupy"]
+        required:[true, "Please give the maximum no of Guest that can oocupy"]
     },
 
     amenities:[
@@ -80,40 +81,46 @@ const propertySchema = new mongoose.Schema({
         state:String,
         pincode:Number
     },
-    //will add this soon
+    //
     currentBookings:[
-        {
+           {
             bookingId:{
                 type:mongoose.Schema.Types.ObjectId,
                 ref:"Booking"
             },
-            fromDate:{type:Date},
-            toDate:{type:Date},
+            fromDate:{
+                type:Date
+            },
+            toDate:{
+                 type:Date,
+            },
             userId:{
                 type:mongoose.Schema.Types.ObjectId,
                 ref:"User"
             }
-        }
-
+           }
     ],
+
     userId:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User"
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User"
     },
+
     slug:String,
     checkInTime:{type:String,default:"11:00"},
     checkOutTime:{type:String,default:"13:00"}
-    
 })
-propertySchema.pre("save",function(next){
-    this.slug=slugify(this.propertyName,{lower:true});
-    next();
-})
-propertySchema.pre("save",function(next){
-    this.address.city=this.address.city.toLowerCase().replaceAll(" ","")
+
+propertySchema.pre("save", function(next){
+    this.slug =slugify(this.propertyName,{lower:true});
     next();
 })
 
-//const Property = mongoose.model("Property",propertySchema);
-const Property = mongoose.model.Property || mongoose.model("Property",propertySchema);
+propertySchema.pre("save", function(next){
+    this.address.city = this.address.city.toLowerCase().replaceAll(" ","")
+    next();
+})
+
+// const Property = mongoose.model("Property", propertySchema);
+const Property = mongoose.models.Property ||  mongoose.model("Property", propertySchema);
 export{Property};

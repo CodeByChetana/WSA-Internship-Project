@@ -1,37 +1,36 @@
-//Property Details
-//create the slice nmae
-//create the intial state
-//request start
-//property data received
-//error occours
-//export actions
-//export slice
+// propertDetails
 
-import { createSlice } from "@reduxjs/toolkit";
-import propertySlice from "../Property/property-slice";
+// create a slice name
+// create initial state 
+// Request starts 
+// property data received
+// error occurs 
+// export Actions 
+// export slice
 
-const propertyDetailsSlice = createSlice({
-  name: "propertyDetails",
-  initialState: {
-    propertydetails:null,
-    loading:false,
-    error:null
-  },
-  reducers:{
-    getListRequest(state){
-        state.loading=true
+import {createSlice} from "@reduxjs/toolkit";
+
+const propertDetailsSlice = createSlice({
+    name: "propertyDetails",
+    initialState:{
+        propertydetails:null,
+        loading:false,
+        error:null
     },
-    getPropertyDetails(state,action){
-        state.loading=false
-        state.propertydetails=action.payload
-    },
-    getListError(state,action){
-        
-        state.error=action.payload
-        state.loading=false
+    reducers:{
+        getListRequest(state){
+            state.loading=true
+        },
+        getPropertyDetails(state,action){
+            state.propertydetails = action.payload;
+            state.loading=false
+        },
+        getErrors(state,action){
+            state.error = action.payload;
+            state.loading=false
+        }
     }
-  }
 })
 
-export const propertyDetailsAction=propertyDetailsSlice.actions
-export default propertyDetailsSlice
+export const propertDetailsAction = propertDetailsSlice.actions;
+export default propertDetailsSlice;

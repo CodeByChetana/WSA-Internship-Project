@@ -2,16 +2,15 @@ import React, { Fragment, useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import "../../css/Login.css";
-import { useDispatch, useSelector } from "react-redux";
-import {getSignup} from "../../store/User/user-action";
-import {userActions} from "../../store/User/user-slice";
-
+import {useDispatch, useSelector} from "react-redux"
+import {getSignup} from "../../store/User/user-action"
+import { userActions } from "../../store/User/user-slice";
 
 const Signup = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const {isAuthenticated,error} = useSelector((state)=>state.user);
 
+  const { isAuthenticated, errors} = useSelector((state)=> state.user);
 
   const [user, setUser] = useState({
     name: "",
@@ -30,24 +29,24 @@ const Signup = () => {
       toast.error("Passwords do not match");
       return;
     }
-    dispatch(getSignup(user));
+    dispatch(getSignup(user))
     console.log(user);
-  
   };
   const onChange = (e) => {
     setUser({ ...user, [e.target.name]: e.target.value });
   };
 
+
   useEffect(()=>{
-    if(error && error.length>0){
-      toast.error(error);
-      dispatch(userActions.clearErrors());
-    }
-    else if(isAuthenticated){
+    if(errors && errors.length>0){
+      toast.error(errors);
+      dispatch(userActions.clearErrors())
+    } else if(isAuthenticated){
       navigate("/");
-      toast.success("Registered Successfully");
+      toast.success("User logged in successfully")
     }
-    },[isAuthenticated,error,navigate])
+  },[isAuthenticated,errors,navigate])
+
 
   return (
     <Fragment>

@@ -1,52 +1,68 @@
-import {createSlice} from '@reduxjs/toolkit';
+import {createSlice} from "@reduxjs/toolkit"
+
+
 const userSlice = createSlice({
-  name: 'user',
-  initialState: {
-    isAuthenticated: false,
-    loading: false,
-    user: null,
-    errors:null,
-    success:false
-  },
-  reducers:{
-    getSignupRequest:(state)=>{
-        state.loading = true;
+    name: "user",
+    initialState:{
+        isAuthenticated:false,
+        loading:false,
+        user:null,
+        errors:null,
+        success:false
+    },
+    reducers:{
+        getSignupRequest(state){
+            state.loading=true;
         },
-        getSignupDetails:(state,action)=>{ 
-            state.user = action.payload,
-            state.isAuthenticated = true,
-            state.loading = false
+        getSignupDetails(state,action){
+            state.user=action.payload,
+            state.isAuthenticated=true,
+            state.loading=false
         },
-        getError:(state,action)=>{
-            state.errors = action.payload;
-            state.loading = false;
+        getLoginRequest(state){
+            state.loading=true
         },
-        getCurrentRequest:(state)=>{
-            state.loading = true;
+        getLoginDetails(state,action){
+            state.user=action.payload,
+            state.isAuthenticated=true,
+            state.loading=false
         },
-        getUpdateUserRequest:(state)=>{
-            state.loading = true;
+        getError(state,action){
+            state.errors=action.payload;
+            state.loading=false;
         },
-        getCurrentUser:(state,action)=>{
-            state.user = action.payload;
-            state.isAuthenticated = true;
-            state.loading = false;
+        getCurrentRequest(state){
+            state.loading= true;
         },
-        getLogoutUser:(state)=>{
-            state.user = null;
-            state.isAuthenticated = false;
-            state.loading = false;
+        getUpdateUserRequest(state){
+            state.loading=true;
         },
-        getPasswordSuccess:(state)=>{
-            state.success = true;
-            state.loading = false;
+        getCurrentUser(state,action){
+            state.user=action.payload,
+            state.isAuthenticated=true,
+            state.loading=false
         },
-        clearErrors:(state)=>{
+        getLogoutRequest(state){
+            state.loading=true;
+        },
+        getLogout(state,action){
+            state.user=action.payload,
+            state.isAuthenticated=false,
+            state.loading=false
+        },
+        getPasswordRequest(state){
+            state.loading=true
+        },
+        getPasswordSuccess(state,action){
+            state.success= action.payload;
+            state.loading=false
+        },
+        clearErrors(state){
             state.errors = null;
         }
 
-  }
+    }
+})
 
-  })
-  export const userActions = userSlice.actions;
-  export default userSlice;
+export const userActions = userSlice.actions;
+export default userSlice;
